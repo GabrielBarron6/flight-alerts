@@ -1,0 +1,33 @@
+# Rutas a monitorear. Copia este archivo como `config.yaml` y ajústalo.
+# Cada bloque dentro de `routes:` es una alerta independiente.
+
+routes:
+  # Ejemplo 1 — viaje a Japón en verano 2026
+  - name: "MEX → Tokio (agosto)"
+    origin: MEX                  # IATA del aeropuerto/ciudad de salida
+    destination: NRT             # IATA del destino (NRT o HND para Tokio)
+    departure_date: "2026-08-15"
+    return_date: "2026-09-01"    # quita esta línea si es solo ida
+    currency: USD                # USD, EUR, MXN, etc.
+    adults: 1
+    alert_below: 2500            # avísame si baja de este precio
+    visa_safe_only: true         # filtra escalas que requieren visa (US/CA/CN/AU)
+
+  # Ejemplo 2 — Tokio en otoño, otra ventana de fechas
+  - name: "MEX → Tokio (octubre)"
+    origin: MEX
+    destination: HND
+    departure_date: "2026-10-10"
+    return_date: "2026-10-25"
+    currency: USD
+    alert_below: 2300
+    visa_safe_only: true
+
+  # Ejemplo 3 — desde Guadalajara, vuelo solo de ida
+  # - name: "GDL → Osaka (one-way invierno)"
+  #   origin: GDL
+  #   destination: KIX
+  #   departure_date: "2026-12-05"
+  #   currency: USD
+  #   alert_below: 1500
+  #   visa_safe_only: true
